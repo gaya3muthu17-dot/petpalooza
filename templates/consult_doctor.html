@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.doctor-container{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+}
+
+.doctor-flex{
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+}
+
+/* LEFT SIDE */
+.left-box{
+    width:55%;
+}
+
+.steps-bar{
+    background:#90EE90;
+    display:flex;
+    justify-content:space-around;
+    padding:15px 10px;
+    font-weight:600;
+    font-size:14px;
+}
+
+.steps-bar div{
+    text-align:center;
+}
+
+.left-box img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+/* RIGHT SIDE */
+.right-box{
+    width:45%;
+}
+
+.service-title{
+    font-size:22px;
+    font-weight:700;
+}
+
+.rating{
+    float:right;
+    border:1px solid #ccc;
+    padding:4px 10px;
+    border-radius:6px;
+    font-weight:600;
+}
+
+.book-card{
+    border:2px solid #0045FF;
+    border-radius:12px;
+    padding:15px;
+    width:220px;
+    margin:15px 0;
+}
+
+.book-btn{
+    background:#0045FF;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    width:100%;
+    font-weight:600;
+}
+
+.price{
+    margin-top:8px;
+    font-size:14px;
+}
+
+.price strong{
+    font-size:18px;
+}
+
+.old-price{
+    text-decoration:line-through;
+    color:#888;
+    margin-left:5px;
+}
+
+.offer{
+    color:green;
+    margin-left:5px;
+}
+
+.offer-bar{
+    border:1px solid #ddd;
+    padding:10px;
+    border-radius:6px;
+    margin-top:10px;
+    font-size:14px;
+}
+
+.cart-btn{
+    margin-top:20px;
+    background:#0045FF;
+    color:white;
+    padding:12px 40px;
+    border:none;
+    border-radius:25px;
+    font-weight:700;
+}
+
+/* REVIEWS */
+.reviews{
+    margin-top:60px;
+}
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.review-card{
+    background:#f1f1f1;
+    padding:20px;
+    border-radius:10px;
+}
+
+.stars{
+    color:orange;
+}
+</style>
+
+<div class="doctor-container">
+
+    <div class="doctor-flex">
+
+        <!-- LEFT -->
+        <div class="left-box">
+            <div class="steps-bar">
+                <div>👤 Pay & book the consultant</div>
+                <div>🎥 Choose video or Teleconsultation</div>
+                <div>📄 Receive prescription after the call</div>
+            </div>
+
+            <img src="{% static 'images/Pet supply store website/image (34).png' %}">
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-box">
+
+            <div>
+                <span class="service-title">Services</span>
+                <span class="rating">5 ★</span>
+            </div>
+
+            <p>Instant Consultation (10 AM to 7 PM)</p>
+
+            <div class="book-card">
+                <button class="book-btn">Book consultation</button>
+                <div class="price">
+                    <strong>₹299</strong>
+                    <span class="old-price">₹499</span>
+                    <span class="offer">40% OFF</span>
+                </div>
+            </div>
+
+            <div class="offer-bar">
+                💳 Bank offers and coupons
+                <span style="float:right; color:#0045FF;">Check offers</span>
+            </div>
+
+            <p style="margin-top:10px; font-size:14px; color:#555;">
+                ❌ Currently, cash on delivery is not available on this product.
+            </p>
+
+            <p style="font-size:14px; color:#555;">
+                🚚 Free delivery on orders above ₹599
+            </p>
+
+           <a href="{% url 'add_to_cart' product.id %}">
+    <button class="cart-btn">Add to cart</button>
+</a>
+
+        </div>
+
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="reviews">
+        <h3>Customer Reviews</h3>
+
+        <div class="review-grid">
+            <div class="review-card">
+                <h4>Ajith Kumar Ak</h4>
+                <div class="stars">★★★★★</div>
+                <p>Very very good experience doctors consultation.</p>
+            </div>
+
+            <div class="review-card">
+                <h4>Priya</h4>
+                <div class="stars">★★★★★</div>
+                <p>The doctors are knowledgeable and compassionate.</p>
+            </div>
+
+            <div class="review-card">
+                <h4>Prem Singh</h4>
+                <div class="stars">★★★★★</div>
+                <p>Very good at diagnosing the issue.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

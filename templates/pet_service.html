@@ -1,0 +1,360 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+/* BREADCRUMB */
+.breadcrumb-bar {
+    padding: 10px 40px;
+    font-size: 14px;
+    color: #555;
+}
+.breadcrumb-bar a { color: #555; text-decoration: none; }
+
+/* HERO BANNER */
+.service-hero {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+    width: 100%;
+}
+
+.hero-grid img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.hero-logo-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #0045FF;
+    border-radius: 50%;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 20px;
+    text-align: center;
+    z-index: 10;
+}
+
+.hero-logo-circle img {
+    width: 50px;
+    margin-bottom: 6px;
+}
+
+
+.service-hero img.hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+/* SERVICE ICONS BOX */
+.service-icons-box {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    margin: -40px 60px 40px;
+    padding:  40px;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 16px;
+    /* width: 100px;
+    height: 120px; */
+}
+
+.service-icon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: center;
+    width: 120px;
+}
+
+.service-icon-card .icon-box {
+    background: #90EE90;
+    width: 190px;
+    height: 190px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    transition: transform 0.2s;
+}
+
+.service-icon-card:hover .icon-box {
+    transform: scale(1.05);
+}
+
+.service-icon-card span {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+}
+
+/* GREEN INFO SECTION */
+.pet-service-info {
+    background: #90EE90;
+    padding: 30px 60px;
+    margin-bottom: 40px;
+}
+
+.pet-service-info h2 {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.pet-service-info p {
+    font-size: 15px;
+    color: #333;
+    max-width: 800px;
+    line-height: 1.7;
+}
+
+/* SUMMER SPECIAL SECTION */
+.summer-section {
+    display: flex;
+    margin: 0 60px 40px;
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 260px;
+}
+
+.summer-left {
+    background: #0045FF;
+    color: white;
+    padding: 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.summer-left h2 {
+    font-size: 26px;
+    font-weight: 900;
+    color: #90EE90;
+}
+
+.summer-left p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.summer-left .book-btn {
+    background: white;
+    color: #111;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.summer-mid {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.summer-mid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.summer-right {
+    background: #90EE90;
+    padding: 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.summer-right h2 {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.summer-right p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.summer-right .details-btn {
+    background: #0045FF;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+/* OFFER CARDS */
+.offer-cards {
+    display: flex;
+    gap: 20px;
+    margin: 0 60px 60px;
+}
+
+.offer-card {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    border-radius: 12px;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+}
+
+.offer-card p {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #222;
+}
+
+.offer-card .offer-btn {
+    background: #0045FF;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.offer-card .offer-btn:hover { background: #0033cc; }
+</style>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+    <a href="{% url 'home' %}">Home</a> / Pet services
+</div>
+
+<!-- HERO BANNER -->
+<div class="service-hero">
+    <div class="hero-grid">
+        <img src="{% static 'images/Pet supply store website/IMG_20250613_211507_147.png' %}">
+        <img src="{% static 'images/Pet supply store website/IMG_20250613_211541_736.png' %}">
+    </div>
+    <div class="hero-logo-circle">
+        <img src="{% static 'images/Pet supply store website/logo.png' %}" width="180">
+        PetPalooza
+    </div>
+</div>
+
+<!-- SERVICE ICONS BOX -->
+<div class="service-icons-box">
+    <div class="service-icon-card">
+        <div class="icon-box">✂️</div>
+        <span>Grooming</span>
+    </div>
+    <div class="service-icon-card">
+        <div class="icon-box">🏨</div>
+        <span>PetsHotel</span>
+    </div>
+    <div class="service-icon-card">
+        <div class="icon-box">🦴</div>
+        <span>Doggie Day Camp</span>
+    </div>
+    <div class="service-icon-card">
+        <div class="icon-box">🎓</div>
+        <span>Training</span>
+    </div>
+    <div class="service-icon-card">
+        <div class="icon-box">🩺</div>
+        <span>Veterinary Care</span>
+    </div>
+    <div class="service-icon-card">
+        <div class="icon-box">🐾</div>
+        <span>Adoption</span>
+    </div>
+</div>
+
+<!-- GREEN INFO SECTION -->
+<div class="pet-service-info">
+    <h2>Pet Services</h2>
+    <p>Whether it's a pamper day, playdate, sleepover, training class or veterinary visit, we provide the best in
+    pet services with highly trained, passionate associates. From our pet hotel & doggie day camp as an alternative
+    to pet sitting, to our dog training and grooming as an alternative to DIY, our services are conveniently
+    located inside most of our PetPalooza stores.</p>
+</div>
+
+<!-- SUMMER SPECIAL -->
+<div class="summer-section">
+    <div class="summer-left">
+        <h2>Summer Special</h2>
+        <p>Upgrade a salon visit or overnight stay with a strawberry ice cream spritz, $350+ in coupon savings & more</p>
+        <button class="book-btn">Book Now</button>
+    </div>
+    <div class="summer-mid">
+        <img src="{% static 'images/Pet supply store website/DOG&CAT.png' %}">
+    </div>
+    <div class="summer-right">
+        <h2>Monthly specials</h2>
+        <p>Check out deals, offers & events in grooming, boarding, day camp & training</p>
+        <button class="details-btn">Get Details</button>
+    </div>
+</div>
+
+<!-- OFFER CARDS -->
+<div class="offer-cards">
+    <div class="offer-card">
+        <p>Yappy Hour<br>
+        $5 OFF on salon walk-in services<br>
+        Monday Thru Friday</p>
+        <button class="offer-btn">Learn more</button>
+    </div>
+    <div class="offer-card">
+        <p>ONLY $129 any 6-wk. Training Class<br>
+        (that's $21.50 a class) valid thru 7/6^</p>
+        <button class="offer-btn">Enroll Now</button>
+    </div>
+    <div class="offer-card">
+        <p>Traveling without your pet this summer?<br>
+        Suite upgrades and fun add-ons make their stay even more special.</p>
+        <button class="offer-btn">Book Stay</button>
+    </div>
+</div>
+
+{% endblock %}

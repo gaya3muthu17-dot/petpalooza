@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .product-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-img {
+    height: 200px;
+    object-fit: contain;
+    padding: 15px;
+    background: #f9f9f9;
+}
+
+.price {
+    font-weight: bold;
+    color: #1C49C2;
+    font-size: 18px;
+}
+</style>
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Our Products</h2>
+
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card product-card h-100 shadow-sm">
+
+                {% if product.image %}
+                <img src="{{ product.image.url }}" 
+                     class="card-img-top product-img">
+                {% endif %}
+
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="price">₹ {{ product.price }}</p>
+
+                    <a href="{% url 'add_to_cart' product.id %}" 
+                       class="btn btn-primary btn-sm">
+                       Add to Cart
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,441 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.checkout-wrapper {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 40px;
+}
+
+.checkout-wrapper h2 {
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.checkout-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.checkout-left { flex: 1; }
+
+.section-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    margin-top: 24px;
+}
+
+.form-group { margin-bottom: 14px; }
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    color: #333;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #0045FF;
+}
+
+.form-row { display: flex; gap: 14px; }
+.form-row .form-group { flex: 1; }
+.form-row-3 { display: flex; gap: 14px; }
+.form-row-3 .form-group { flex: 1; }
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 14px;
+}
+
+.checkbox-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.payment-option {
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.payment-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0045FF;
+}
+
+.payment-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.pay-icon {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.order-btn {
+    background: #0045FF;
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 800;
+    font-size: 18px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.order-btn:hover { background: #0033cc; }
+
+.checkout-right {
+    width: 380px;
+    flex-shrink: 0;
+    background: #90EE90;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.checkout-right h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.order-product {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.order-product img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: white;
+    padding: 4px;
+}
+
+.order-product-info h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.order-product-info p {
+    font-size: 13px;
+    color: #333;
+    margin: 2px 0;
+}
+
+.discount-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.discount-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.apply-btn {
+    background: #0045FF;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    color: #333;
+}
+
+.summary-line.total {
+    font-size: 17px;
+    font-weight: 800;
+    color: #111;
+}
+
+.right-detail { text-align: right; font-size: 13px; }
+.right-detail .flat { color: #0045FF; font-weight: 700; }
+.tax-note { font-size: 11px; color: #555; text-align: right; }
+
+.breadcrumb-bar {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 20px;
+    padding: 10px 40px;
+}
+.breadcrumb-bar a { color: #555; text-decoration: none; }
+</style>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+    <a href="{% url 'home' %}">Home</a> /
+    <a href="{% url 'cart_view' %}">Cart</a> /
+    Checkout
+</div>
+
+<div class="checkout-wrapper">
+    <h2>Checkout</h2>
+
+    <!-- DELIVERY FORM — collects address only -->
+    <div class="checkout-layout">
+        <!-- LEFT -->
+        <div class="checkout-left">
+
+            <!-- CONTACT -->
+            <div class="section-title">Contact</div>
+            <div class="form-group">
+                <input type="email" id="inp_email"
+                       placeholder="Email (for order updates)"
+                       value="{{ request.user.email }}">
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" checked>
+                <span>Send me order updates, news and offers on Email and WhatsApp</span>
+            </div>
+
+            <!-- DELIVERY -->
+            <div class="section-title">Delivery</div>
+            <div class="form-group">
+                <input type="text" id="inp_country"
+                       placeholder="Country/Region" value="India">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" id="inp_first_name"
+                           placeholder="First name"
+                           value="{{ request.user.first_name }}">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="inp_last_name"
+                           placeholder="Last name"
+                           value="{{ request.user.last_name }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="text" id="inp_address" placeholder="Address">
+            </div>
+            <div class="form-group">
+                <input type="text" id="inp_apartment"
+                       placeholder="Apartment, suite (Optional)">
+            </div>
+            <div class="form-row-3">
+                <div class="form-group">
+                    <input type="text" id="inp_city" placeholder="City">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="inp_state" placeholder="State">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="inp_pincode" placeholder="Pincode">
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="text" id="inp_phone" placeholder="Phone">
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>Save this information for next time</span>
+            </div>
+
+            <!-- PAYMENT METHOD -->
+            <div class="section-title">Choose your payment method</div>
+
+            <label class="payment-option">
+                <input type="radio" name="pay_method"
+                       value="online" checked>
+                <span>Secure transaction (UPI, Cards, Wallets, Net banking)</span>
+                <div class="payment-icons">
+                    <span class="pay-icon" style="color:#4285F4;">G Pay</span>
+                    <span class="pay-icon" style="background:#6739B7;color:white;">tU</span>
+                    <span class="pay-icon" style="color:#EB001B;">●</span>
+                    <span class="pay-icon" style="color:#003087;">P</span>
+                    <span class="pay-icon" style="color:#1A1F71;font-style:italic;">VISA</span>
+                </div>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="pay_method" value="cod">
+                <span>Cash on Delivery</span>
+            </label>
+
+            <!-- ORDER BUTTON -->
+            <button class="order-btn" onclick="handleOrder()">Order Now</button>
+
+        </div>
+
+        <!-- RIGHT - ORDER SUMMARY -->
+        <div class="checkout-right">
+            <h3>Order summary</h3>
+
+            {% for item in items %}
+            <div class="order-product">
+                {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}"
+                         alt="{{ item.product.name }}">
+                {% endif %}
+                <div class="order-product-info">
+                    <h4>{{ item.product.name }}</h4>
+                    <p>MRP: ₹{{ item.product.price }}</p>
+                    <p>Quantity {{ item.quantity }}</p>
+                    {% if item.product.weight %}
+                        <p>Size: {{ item.product.weight }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="discount-row">
+                <input type="text" class="discount-input"
+                       placeholder="Discount code or gift card">
+                <button type="button" class="apply-btn">Apply</button>
+            </div>
+
+            <div class="summary-line">
+                <span>Sub total</span>
+                <span>₹{{ subtotal }}</span>
+            </div>
+            <div class="summary-line">
+                <span>Shipping</span>
+                <div class="right-detail">
+                    <div>Flat rate :
+                        <span class="flat">₹{{ shipping }}.00</span>
+                    </div>
+                    <div>Shipping to Madhya Pradesh.</div>
+                </div>
+            </div>
+            <div class="summary-line total">
+                <span>Total</span>
+                <span>₹{{ total }}</span>
+            </div>
+            <p class="tax-note">(includes ₹251.62 CGST, ₹251.62 CGST)</p>
+        </div>
+    </div>
+</div>
+
+<!-- HIDDEN FORM to submit after payment -->
+<form id="paymentForm" method="POST" action="{% url 'payment_success' %}">
+    {% csrf_token %}
+    <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+    <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+    <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+    <input type="hidden" name="total" value="{{ total }}">
+    <input type="hidden" name="first_name" id="hid_first_name">
+    <input type="hidden" name="last_name" id="hid_last_name">
+    <input type="hidden" name="email" id="hid_email">
+    <input type="hidden" name="address" id="hid_address">
+    <input type="hidden" name="city" id="hid_city">
+    <input type="hidden" name="state" id="hid_state">
+    <input type="hidden" name="pincode" id="hid_pincode">
+    <input type="hidden" name="phone" id="hid_phone">
+</form>
+
+<!-- RAZORPAY SCRIPT -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+function handleOrder() {
+    const payMethod = document.querySelector('input[name="pay_method"]:checked').value;
+
+    // Collect address fields
+    document.getElementById('hid_first_name').value = document.getElementById('inp_first_name').value;
+    document.getElementById('hid_last_name').value = document.getElementById('inp_last_name').value;
+    document.getElementById('hid_email').value = document.getElementById('inp_email').value;
+    document.getElementById('hid_address').value = document.getElementById('inp_address').value;
+    document.getElementById('hid_city').value = document.getElementById('inp_city').value;
+    document.getElementById('hid_state').value = document.getElementById('inp_state').value;
+    document.getElementById('hid_pincode').value = document.getElementById('inp_pincode').value;
+    document.getElementById('hid_phone').value = document.getElementById('inp_phone').value;
+
+    if (payMethod === 'cod') {
+        // COD — submit directly without Razorpay
+        document.getElementById('razorpay_payment_id').value = 'COD_' + Date.now();
+        document.getElementById('razorpay_order_id').value = 'COD_ORDER';
+        document.getElementById('razorpay_signature').value = 'COD';
+        document.getElementById('paymentForm').submit();
+        return;
+    }
+
+    // Online payment — open Razorpay
+    var options = {
+    key: '{{ razorpay_key }}',
+    amount: '{{ amount }}',
+    currency: 'INR',
+    name: 'PetPalooza',
+    description: 'Pet Supply Order',
+    order_id: '{{ razorpay_order_id }}',
+    handler: function(response) {
+        document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+        document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+        document.getElementById('razorpay_signature').value = response.razorpay_signature;
+        document.getElementById('paymentForm').submit();
+    },
+    prefill: {
+        name: document.getElementById('inp_first_name').value,
+        email: document.getElementById('inp_email').value,
+        contact: document.getElementById('inp_phone').value || '9876543211',
+        method: 'upi',
+        vpa: 'success@razorpay'   // ← pre-fills test UPI ID
+    },
+    method: {
+        upi: {
+            flows: ['collect', 'qr', 'intent']  // ← 'collect' = textbox entry
+        }
+    },
+    theme: { color: '#0045FF' }
+};
+        // prefill: {
+        //     name: document.getElementById('inp_first_name').value,
+        //     email: document.getElementById('inp_email').value,
+        //     contact: document.getElementById('inp_phone').value
+        // },
+        
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+}
+</script>
+
+{% endblock %}

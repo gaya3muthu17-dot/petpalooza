@@ -1,0 +1,330 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.contact-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 60px;
+}
+
+.breadcrumb-bar {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+.breadcrumb-bar a {
+    color: #555;
+    text-decoration: none;
+}
+
+/* TITLE */
+.contact-wrapper h2 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+/* SIGN IN BOX */
+.signin-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.5px solid #ddd;
+    border-radius: 14px;
+    padding: 20px 30px;
+    margin-bottom: 40px;
+}
+
+.signin-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.signin-left .icon {
+    font-size: 36px;
+    color: #555;
+}
+
+.signin-left p {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.signin-left p strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.signin-btn {
+    background: #0045FF;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* QUICK LINKS */
+.section-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.quick-links-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.quick-card {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    border-radius: 14px;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.quick-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.quick-card-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.quick-card-left .card-icon {
+    font-size: 28px;
+    color: #444;
+}
+
+.quick-card-left h4 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.quick-card-left p {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+.arrow-circle {
+    background: #0045FF;
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* BROWSE TOPICS */
+.browse-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.browse-card {
+    flex: 1;
+    min-width: 200px;
+    border: 1.5px solid #ddd;
+    border-radius: 14px;
+    padding: 28px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.browse-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.browse-card-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #222;
+}
+
+.browse-card-left .card-icon {
+    font-size: 20px;
+    color: #444;
+}
+
+/* GET IN TOUCH */
+.get-in-touch {
+    margin-bottom: 60px;
+}
+
+.get-in-touch h3 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.get-in-touch p {
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.contact-info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: #222;
+}
+
+.contact-info-item .info-icon {
+    font-size: 20px;
+}
+</style>
+
+<!-- BREADCRUMB -->
+<div class="contact-wrapper">
+    <div class="breadcrumb-bar">
+        <a href="{% url 'home' %}">Home</a> / Contact
+    </div>
+
+    <!-- TITLE -->
+    <h2>Contact Us</h2>
+
+    <!-- SIGN IN BOX -->
+    <div class="signin-box">
+        <div class="signin-left">
+            <div class="icon">👤</div>
+            <p>
+                <strong>Getting help is easy</strong>
+                Sign in to get help with recent orders
+            </p>
+        </div>
+    <button class="signin-btn" onclick="window.location.href='/login/'">Sign in</button>   
+ </div>
+
+    <!-- QUICK LINKS -->
+    <!-- QUICK LINKS -->
+<div class="section-title">Quick Links</div>
+<div class="quick-links-grid">
+
+    <div class="quick-card" onclick="window.location.href='/track-order/'">
+
+        <div class="quick-card-left">
+            <div class="card-icon">🚚</div>
+            <div>
+                <h4>Track order</h4>
+                <p>View the status of your order</p>
+            </div>
+        </div>
+        <div class="arrow-circle">→</div>
+    </div>
+
+   <div class="quick-card" onclick="window.location.href='/return-order/'">
+        <div class="quick-card-left">
+            <div class="card-icon">📦</div>
+            <div>
+                <h4>Return order</h4>
+                <p>Return and view the items in your order</p>
+            </div>
+        </div>
+        <div class="arrow-circle">→</div>
+    </div>
+
+<div class="quick-card" onclick="window.location.href='/consult-vet/'">    
+        <div class="quick-card-left">
+            <div class="card-icon">💬</div>
+            <div>
+                <h4>Chat with vet</h4>
+                <p>Get instant help from our vets</p>
+            </div>
+        </div>
+        <div class="arrow-circle">→</div>
+    </div>
+
+</div>
+
+    <!-- BROWSE TOPICS -->
+    <!-- BROWSE TOPICS -->
+<div class="section-title">Browse Topics</div>
+<div class="browse-grid">
+
+<div class="browse-card" onclick="window.location.href='/track-order/'">
+        <div class="browse-card-left">
+            📦 Order related
+        </div>
+        <div class="arrow-circle">→</div>
+    </div>
+
+<div class="browse-card" onclick="window.location.href='/return-order/'">
+        <div class="browse-card-left">
+            <div class="card-icon">📋</div>
+            Return & cancellations related
+        </div>
+        <div class="arrow-circle">→</div>
+    </div>
+
+<div class="browse-card" onclick="window.location.href='/return-order/'">
+        <div class="browse-card-left">
+            <div class="card-icon">💳</div>
+            Payments & refund related
+        </div>
+        <div class="arrow-circle">→</div>
+    </div>
+
+    <div class="browse-card" onclick="window.location.href='mailto:support@petpalooza.com'">
+        <div class="browse-card-left">
+            ✉️ General enquiry
+        </div>
+        <div class="arrow-circle">→</div>
+    </div>
+
+</div>
+
+    <!-- GET IN TOUCH -->
+    <div class="get-in-touch">
+        <h3>Get in touch</h3>
+        <p>If you have any inquiries, feel free to contact us</p>
+        <div class="contact-info-row">
+            <div class="contact-info-item">
+                <span class="info-icon">📞</span>
+                Call to 1234567890
+            </div>
+            <div class="contact-info-item">
+                <span class="info-icon">✉️</span>
+                support@petpalooza.com
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

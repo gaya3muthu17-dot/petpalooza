@@ -1,0 +1,720 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+/* OVERALL LAYOUT */
+.category-page {
+    display: flex;
+    padding: 20px 40px;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.sidebar-card.bordered img {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 5px;
+    background: white;
+}
+
+/* BREADCRUMB */
+.cat-breadcrumb {
+    padding: 10px 40px;
+    font-size: 14px;
+    color: #555;
+}
+.cat-breadcrumb a { color: #555; text-decoration: none; }
+
+/* TOP BAR - filter + sort */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    margin-bottom: 10px;
+}
+
+.filter-toggle-btn {
+    border: 1.5px solid #ccc;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.sidebar-label {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.sidebar-card {
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.sidebar-card img {
+    width: 100%;
+     height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.sidebar-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 6px 0 2px;
+}
+
+.sidebar-card p {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+/* PRODUCTS AREA */
+.products-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.products-header h2 {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+/* SORT */
+.sort-wrapper {
+    position: relative;
+}
+
+.sort-btn {
+    border: 1.5px solid #ccc;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.sort-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 110%;
+    background: white;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    width: 200px;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.sort-dropdown.open { display: block; }
+
+.sort-option {
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sort-option:last-child { border-bottom: none; }
+.sort-option:hover { background: #f5f5f5; }
+.sort-option.active::before { content: '✓'; color: #0045FF; font-weight: bold; }
+
+/* PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    border: 1.5px solid #ddd;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.product-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    min-height: 40px;
+}
+
+.product-card p.desc {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+.stars {
+    color: #f5a623;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.stars span { color: #888; font-size: 12px; }
+
+.product-price {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.weight-tag {
+    background: #f0f0f0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+    margin-bottom: 10px;
+}
+
+.add-cart-btn {
+    background: #0045FF;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: auto;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+}
+
+.add-cart-btn:hover { background: #0033cc; color: white; }
+
+/* FILTER PANEL - slides in */
+.filter-panel {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 280px;
+    height: 100%;
+    background: white;
+    z-index: 999;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+    overflow-y: auto;
+    padding: 30px 20px;
+}
+
+.filter-panel.open { display: block; }
+
+.filter-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.filter-panel-header h3 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.filter-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.filter-group {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.filter-group-title {
+    font-size: 15px;
+    font-weight: 800;
+    padding: 8px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-group-title .arrow {
+    transition: transform 0.3s ease;
+    font-size: 12px;
+}
+
+.filter-group-title.open .arrow { transform: rotate(90deg); }
+
+.filter-options {
+    display: none;
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+.filter-options.open { display: block; }
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.filter-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 998;
+}
+
+.filter-overlay.open { display: block; }
+
+/* PAGINATION */
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+.pagination a {
+    padding: 6px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #111;
+}
+
+.pagination a.active {
+    background: #0045FF;
+    color: white;
+    border-color: #0045FF;
+}
+
+/* GREEN BANNER */
+.cat-banner {
+    background: #90EE90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 60px;
+    margin-top: 20px;
+}
+
+.cat-banner img { height: 280px; object-fit: contain; }
+
+.cat-banner p {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    max-width: 500px;
+}
+</style>
+
+<!-- BREADCRUMB -->
+<div class="cat-breadcrumb">
+    <a href="{% url 'home' %}">Home</a> / {{ category.name }}
+</div>
+
+<!-- TOP CONTROLS -->
+<div class="top-controls">
+    <button class="filter-toggle-btn">☰ Filters ▼</button>
+   <div class="sort-wrapper">
+    <button class="sort-btn">⇅ Sort by ▼</button>
+    <div class="sort-dropdown" id="sortDropdown">
+        <div class="sort-option {% if current_sort == '' %}active{% endif %}"
+             onclick="applySort('')">Best sellers</div>
+        <div class="sort-option {% if current_sort == 'relevance' %}active{% endif %}"
+             onclick="applySort('relevance')">Relevance</div>
+        <div class="sort-option {% if current_sort == 'price_low' %}active{% endif %}"
+             onclick="applySort('price_low')">Price: Low - High</div>
+        <div class="sort-option {% if current_sort == 'price_high' %}active{% endif %}"
+             onclick="applySort('price_high')">Price: High - Low</div>
+        <div class="sort-option {% if current_sort == 'new' %}active{% endif %}"
+             onclick="applySort('new')">New Arrivals</div>
+    </div>
+</div>
+</div>
+
+<!-- FILTER OVERLAY -->
+<div class="filter-overlay" id="filterOverlay"></div>
+<!-- FILTER PANEL (slides in from left) -->
+<div class="filter-panel" id="filterPanel">
+    <div class="filter-panel-header">
+        <h3>Filters</h3>
+        <button class="filter-close">✕</button>
+    </div>
+
+    <form method="GET" id="filterForm">
+        <!-- Keep current sort -->
+        <input type="hidden" name="sort" value="{{ current_sort }}">
+
+        <div class="filter-group">
+            <div class="filter-group-title">Brand <span class="arrow">›</span></div>
+            <div class="filter-options">
+                <label class="filter-option">
+                    <input type="checkbox" name="brand" value="Aeolus"> Aeolus
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="brand" value="All For Paws"> All For Paws
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="brand" value="Arden Grange"> Arden Grange
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="brand" value="Bayer"> Bayer
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="brand" value="Beaphar"> Beaphar
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <div class="filter-group-title">Size <span class="arrow">›</span></div>
+            <div class="filter-options">
+                <label class="filter-option">
+                    <input type="checkbox" name="size" value="500g"> 500g
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="size" value="1kg"> 1kg
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="size" value="2kg"> 2kg
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="size" value="5kg"> 5kg
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <div class="filter-group-title">Flavor <span class="arrow">›</span></div>
+            <div class="filter-options">
+                <label class="filter-option">
+                    <input type="checkbox" name="flavor" value="Chicken"> Chicken
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="flavor" value="Fish"> Fish
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox" name="flavor" value="Vegetables"> Vegetables
+                </label>
+            </div>
+        </div>
+
+        <button type="submit"
+                style="background:#0045FF; color:white; padding:12px;
+                       border-radius:8px; border:none; width:100%;
+                       font-weight:700; font-size:15px; cursor:pointer;
+                       margin-top:20px;">
+            Apply Filters
+        </button>
+
+        <a href="{% url 'category' category.slug %}"
+           style="display:block; text-align:center; margin-top:12px;
+                  color:#888; font-size:14px; text-decoration:none;">
+            Clear Filters
+        </a>
+    </form>
+</div>
+
+    <!-- <div class="filter-group">
+        <div class="filter-group-title" onclick="toggleFilter(this)">Size <span class="arrow">›</span></div>
+        <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> X Small</label>
+            <label class="filter-option"><input type="checkbox"> S</label>
+            <label class="filter-option"><input type="checkbox"> M</label>
+            <label class="filter-option"><input type="checkbox"> Medium</label>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <div class="filter-group-title" onclick="toggleFilter(this)">Breed <span class="arrow">›</span></div>
+        <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> Beagle</label>
+            <label class="filter-option"><input type="checkbox"> Golden retriever</label>
+            <label class="filter-option"><input type="checkbox"> German shephard</label>
+            <label class="filter-option"><input type="checkbox"> Labrador</label>
+            <label class="filter-option"><input type="checkbox"> Pug</label>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <div class="filter-group-title" onclick="toggleFilter(this)">Life Stage <span class="arrow">›</span></div>
+        <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> Puppy</label>
+            <label class="filter-option"><input type="checkbox"> Adult Dog</label>
+            <label class="filter-option"><input type="checkbox"> Senior Dog</label>
+            <label class="filter-option"><input type="checkbox"> Adult Cat</label>
+            <label class="filter-option"><input type="checkbox"> Senior Cat</label>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <div class="filter-group-title" onclick="toggleFilter(this)">Flavor <span class="arrow">›</span></div>
+        <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> Chicken</label>
+            <label class="filter-option"><input type="checkbox"> Egg</label>
+            <label class="filter-option"><input type="checkbox"> Fish</label>
+            <label class="filter-option"><input type="checkbox"> Fruits</label>
+            <label class="filter-option"><input type="checkbox"> Vegetables</label>
+        </div>
+    </div>
+</div> -->
+
+<!-- MAIN LAYOUT -->
+<div class="category-page">
+
+    <!-- SIDEBAR IMAGE CARDS -->
+    <div class="sidebar">
+        <div class="sidebar-label">Top Deals</div>
+
+        {% if category.slug == 'dogs' %}
+
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/DOG-CAT.webp' %}">
+        <h4>Stress- Free Summer</h4>
+        <p>Keep your pup calm along all season</p>
+    </div>
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/IMG_20250613_140914_408.png' %}">
+        <h4>Toys</h4>
+        <p>All types of toys are available</p>
+    </div>
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/DOG&CAT.png' %}">
+        <h4>Dog & cat Camb</h4>
+        <p>Taking them on a road trip, visiting dog-friendly beaches</p>
+    </div>
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/TRAINING.png' %}">
+        <h4>Training</h4>
+        <p>All types of training are available</p>
+    </div>
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/IMG_20250613_140722_624.png' %}">
+        <h4>Natural Food</h4>
+        <p>Make your dog more healthy</p>
+    </div>
+
+{% elif category.slug == 'cat' %}
+
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/DOG-CAT.webp' %}">
+        <h4>Stress- Free Summer</h4>
+        <p>Keep your pup calm along all season</p>
+    </div>
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/IMG_20250613_140914_408.png' %}">
+        <h4>Toys</h4>
+        <p>All types of toys are available</p>
+    </div>
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/DOG&CAT.png' %}">
+        <h4>Dog & cat Camb</h4>
+        <p>Taking them on a road trip, visiting dog-friendly beaches</p>
+    </div>
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/TRAINING.png' %}">
+        <h4>Training</h4>
+        <p>All types of training are available</p>
+    </div>
+    <div class="sidebar-card">
+        <img src="{% static 'images/Pet supply store website/IMG_20250613_140722_624.png' %}">
+        <h4>Natural Food</h4>
+        <p>Make your dog more healthy</p>
+    </div>
+
+{% elif category.slug == 'small-pets' %}
+
+   <div class="sidebar-card bordered">
+        <img src="{% static 'images/Pet supply store website/IMG_20250611_140849_503.png' %}">
+        <h4>Hamsters</h4>
+        <p>Food and box</p>
+    </div>
+    <div class="sidebar-card bordered">
+        <img src="{% static 'images/Pet supply store website/IMG_20250613_140914_408 (2).png' %}">
+        <h4>Rabbits</h4>
+        <p>Foods and box</p>
+    </div>
+    <div class="sidebar-card bordered">
+        <img src="{% static 'images/Pet supply store website/IMG_20250611_140932_779.png' %}">
+        <h4>Rat</h4>
+        <p>Rats foods are available</p>
+    </div>
+    <div class="sidebar-card bordered">
+        <img src="{% static 'images/Pet supply store website/IMG_20250611_153040_224 (1).png' %}">
+        <h4>Fish</h4>
+        <p>All types of fish food are available</p>
+    </div>
+    <div class="sidebar-card bordered">
+        <img src="{% static 'images/Pet supply store website/HANSTERWITHBG.png' %}">
+        <h4>Guinea pigs</h4>
+        <p>Guinea pig food and water bottle</p>
+    </div>
+
+{% endif %}
+        
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products-area">
+        <div class="products-header">
+            <h2>{{ category.name }}</h2>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/Pet supply store website/logo.png' %}" width="180" alt="No image">
+                {% endif %}
+                <h4>{{ product.name }}</h4>
+                <p class="desc">{{ product.description|truncatechars:50 }}</p>
+                <div class="stars">★★★★☆ <span>(453)</span></div>
+                <div class="product-price">₹ {{ product.price }}</div>
+                {% if product.weight %}
+                    <div class="weight-tag">{{ product.weight }}</div>
+                {% endif %}
+                <a href="{% url 'add_to_cart' product.pk %}" class="add-cart-btn">Add to Cart</a>
+            </div>
+            {% empty %}
+                <p>No products found in this category.</p>
+            {% endfor %}
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+            Page:
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">4</a>
+            <a href="#">5</a>
+            <a href="#">...</a>
+            <a href="#">25 ›</a>
+        </div>
+    </div>
+</div>
+
+<!-- GREEN BANNER -->
+<div class="cat-banner">
+    <img src="{% static 'images/Pet supply store website/bg-dog.png' %}">
+    <p>A balanced dog diet should consist of protein, fats,<br>
+    carbohydrates, vitamins, and minerals, along with<br>
+    plenty of fresh water.</p>
+    <img src="{% static 'images/Pet supply store website/IMG_20250613_140523_299-removebg-preview (1).png' %}">
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ── SORT ──
+    const sortBtn = document.querySelector('.sort-btn');
+    const sortDropdown = document.getElementById('sortDropdown');
+
+    sortBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        sortDropdown.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.sort-wrapper')) {
+            sortDropdown.classList.remove('open');
+        }
+    });
+
+    // ── FILTER PANEL ──
+    const filterBtn = document.querySelector('.filter-toggle-btn');
+    const filterPanel = document.getElementById('filterPanel');
+    const filterOverlay = document.getElementById('filterOverlay');
+    const filterClose = document.querySelector('.filter-close');
+
+    filterBtn.addEventListener('click', function() {
+        filterPanel.classList.add('open');
+        filterOverlay.classList.add('open');
+    });
+
+    filterClose.addEventListener('click', function() {
+        filterPanel.classList.remove('open');
+        filterOverlay.classList.remove('open');
+    });
+
+    filterOverlay.addEventListener('click', function() {
+        filterPanel.classList.remove('open');
+        filterOverlay.classList.remove('open');
+    });
+
+    // ── FILTER DROPDOWNS ──
+    document.querySelectorAll('.filter-group-title').forEach(function(title) {
+        title.addEventListener('click', function() {
+            const options = this.nextElementSibling;
+            options.classList.toggle('open');
+            this.classList.toggle('open');
+        });
+    });
+
+});
+
+// ── SORT FUNCTION (outside DOMContentLoaded) ──
+function applySort(sortValue) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('sort', sortValue);
+    window.location.href = url.toString();
+}
+</script>
+
+
+
+{% endblock %}
